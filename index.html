@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>सुप्रीम फाउंडेशन, जसवंतगढ़</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #007bff;
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+        h2 {
+            color: #28a745;
+            margin-top: 30px;
+        }
+        h3 {
+            color: #dc3545;
+        }
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        input[type="number"],
+        input[type="text"],
+        select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 1em;
+        }
+        input[readonly] {
+            background-color: #e9ecef;
+            cursor: not-allowed;
+        }
+        .button {
+            background-color: #28a745;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1em;
+            margin-top: 10px;
+        }
+        .button:hover {
+            background-color: #218838;
+        }
+        .remove-button {
+            background-color: #dc3545;
+            margin-left: 10px;
+        }
+        .remove-button:hover {
+            background-color: #c82333;
+        }
+        .section {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+        }
+        .volunteer {
+            position: relative;
+            margin-bottom: 15px;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+        @media (max-width: 600px) {
+            .container {
+                margin: 10px;
+                padding: 15px;
+            }
+            h1 {
+                font-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>सुप्रीम फाउंडेशन, जसवंतगढ़</h1>
+        <form id="volunteerForm" action="https://script.google.com/macros/s/AKfycbwdfSMuMBXD8WKKEAlDUoqzLsDgKNUgYL_84CJPhTuPVwOvkhyycROk8jNiWxYLvppf/exec" method="POST">
+            <!-- जिला/तहसील -->
+            <label for="district">जिला/तहसील:</label>
+            <select id="district" name="district" required>
+                <option value="">-- चुनें --</option>
+                <option value="LADNUN">लाडनूं</option>
+                <option value="SUJANGARH">सुजानगढ़</option>
+                <option value="BIDASAR">बीदासर</option>
+                <option value="CHURU">चूरू</option>
+                <option value="AJMER">अजमेर</option>
+                <option value="TONK">टोंक</option>
+                <option value="NAGAUR">नागौर</option>
+                <option value="DIDWANA-KUCHAMAN">डीडवाना-कुचामन</option>
+                <option value="BEAWAR">ब्यावर</option>
+                <option value="BHILWARA">भीलवाड़ा</option>
+                <option value="KEKRI">केकड़ी</option>
+                <option value="SHAHPURA">शाहपुरा</option>
+                <option value="BIKANER">बीकानेर</option>
+                <option value="HANUMANGARH">हनुमानगढ़</option>
+                <option value="GANGANAGAR">गंगानगर</option>
+                <option value="JODHPUR">जोधपुर</option>
+                <option value="PALI">पाली</option>
+                <option value="JHUNJHUNU">झुंझुनूं</option>
+            </select>
+
+            <!-- विद्यालय का नाम -->
+            <label for="school">विद्यालय का नाम:</label>
+            <select id="school" name="school" required>
+                <option value="">-- चुनें --</option>
+                <option value="विद्यालय A">विद्यालय A</option>
+                <option value="विद्यालय B">विद्यालय B</option>
+                <option value="विद्यालय C">विद्यालय C</option>
+            </select>
+
+            <!-- कुल कार्यरत स्वयंसेवक -->
+            <label for="totalVolunteers">कुल कार्यरत स्वयंसेवक:</label>
+            <input type="number" id="totalVolunteers" name="totalVolunteers" min="0" required>
+
+            <!-- स्वीकृत पद -->
+            <h2>स्वीकृत पद</h2>
+            <label for="approvedI">ग्रेड प्रथम:</label>
+            <input type="number" id="approvedI" name="approvedI" min="0" required onchange="calculateVacant()">
+
+            <label for="approvedII">ग्रेड द्वितीय:</label>
+            <input type="number" id="approvedII" name="approvedII" min="0" required onchange="calculateVacant()">
+
+            <label for="approvedIII">ग्रेड तृतीय:</label>
+            <input type="number" id="approvedIII" name="approvedIII" min="0" required onchange="calculateVacant()">
+
+            <!-- कार्यरत पद -->
+            <h2>कार्यरत पद</h2>
+            <label for="workingI">ग्रेड प्रथम:</label>
+            <input type="number" id="workingI" name="workingI" min="0" required onchange="calculateVacant()">
+
+            <label for="workingII">ग्रेड द्वितीय:</label>
+            <input type="number" id="workingII" name="workingII" min="0" required onchange="calculateVacant()">
+
+            <label for="workingIII">ग्रेड तृतीय:</label>
+            <input type="number" id="workingIII" name="workingIII" min="0" required onchange="calculateVacant()">
+
+            <!-- रिक्त पद (ऑटो-कैलकुलेटेड) -->
+            <h2>रिक्त पद (स्वचालित गणना)</h2>
+            <label for="vacantI">ग्रेड प्रथम:</label>
+            <input type="number" id="vacantI" name="vacantI" readonly>
+
+            <label for="vacantII">ग्रेड द्वितीय:</label>
+            <input type="number" id="vacantII" name="vacantII" readonly>
+
+            <label for="vacantIII">ग्रेड तृतीय:</label>
+            <input type="number" id="vacantIII" name="vacantIII" readonly>
+
+            <!-- रिक्त पदों के लिए विषय सेक्शन (डायनामिक) -->
+            <div id="subjectsSections"></div>
+
+            <!-- कार्यरत स्वयंसेवकों का विवरण (रिपीटेबल) -->
+            <h2>कार्यरत स्वयंसेवकों का विवरण</h2>
+            <div id="volunteersContainer"></div>
+            <button type="button" class="button" onclick="addVolunteer()">नया स्वयंसेवक जोड़ें</button>
+
+            <!-- सबमिट बटन -->
+            <button type="submit" class="button" style="background-color: #007bff; margin-top: 20px;">फॉर्म जमा करें</button>
+        </form>
+    </div>
+
+    <script>
+        function calculateVacant() {
+            // ग्रेड प्रथम
+            const approvedI = parseInt(document.getElementById('approvedI').value) || 0;
+            const workingI = parseInt(document.getElementById('workingI').value) || 0;
+            let vacantI = approvedI - workingI;
+            document.getElementById('vacantI').value = vacantI > 0 ? vacantI : 0;
+
+            // ग्रेड द्वितीय
+            const approvedII = parseInt(document.getElementById('approvedII').value) || 0;
+            const workingII = parseInt(document.getElementById('workingII').value) || 0;
+            let vacantII = approvedII - workingII;
+            document.getElementById('vacantII').value = vacantII > 0 ? vacantII : 0;
+
+            // ग्रेड तृतीय
+            const approvedIII = parseInt(document.getElementById('approvedIII').value) || 0;
+            const workingIII = parseInt(document.getElementById('workingIII').value) || 0;
+            let vacantIII = approvedIII - workingIII;
+            document.getElementById('vacantIII').value = vacantIII > 0 ? vacantIII : 0;
+
+            // विषय सेक्शन अपडेट करें
+            updateSubjectsSections();
+        }
+
+        function updateSubjectsSections() {
+            const subjectsSections = document.getElementById('subjectsSections');
+            subjectsSections.innerHTML = '';
+
+            const grades = [
+                { id: 'I', name: 'प्रथम' },
+                { id: 'II', name: 'द्वितीय' },
+                { id: 'III', name: 'तृतीय' }
+            ];
+
+            grades.forEach(grade => {
+                const vacant = parseInt(document.getElementById(`vacant${grade.id}`).value) || 0;
+                if (vacant > 0) {
+                    const section = document.createElement('div');
+                    section.className = 'section';
+                    section.innerHTML = `<h3>ग्रेड ${grade.name} के लिए रिक्त पदों के विषय</h3>`;
+                    for (let i = 1; i <= vacant; i++) {
+                        section.innerHTML += `
+                            <label>विषय ${i}:</label>
+                            <input type="text" name="subject_${grade.id}_${i}" required placeholder="उदाहरण: गणित, विज्ञान, हिंदी">
+                        `;
+                    }
+                    subjectsSections.appendChild(section);
+                }
+            });
+        }
+
+        let volunteerCount = 0;
+        function addVolunteer() {
+            volunteerCount++;
+            const container = document.getElementById('volunteersContainer');
+            const div = document.createElement('div');
+            div.className = 'section volunteer';
+            div.id = `volunteer_${volunteerCount}`;
+            div.innerHTML = `
+                <label>स्वयंसेवक का ग्रेड:</label>
+                <select name="volunteerGrade_${volunteerCount}" required>
+                    <option value="">-- चुनें --</option>
+                    <option value="I">ग्रेड प्रथम</option>
+                    <option value="II">ग्रेड द्वितीय</option>
+                    <option value="III">ग्रेड तृतीय</option>
+                </select>
+                <label>विषय:</label>
+                <input type="text" name="volunteerSubject_${volunteerCount}" required placeholder="उदाहरण: गणित">
+                <button type="button" class="button remove-button" onclick="removeVolunteer('${div.id}')">हटाएं</button>
+            `;
+            container.appendChild(div);
+        }
+
+        function removeVolunteer(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                element.remove();
+            }
+        }
+
+        // फॉर्म सबमिशन हैंडलिंग
+        document.getElementById('volunteerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            const data = {};
+            formData.forEach((value, key) => {
+                data[key] = value;
+            });
+
+            // स्वयंसेवकों का डेटा एकत्र करें
+            const volunteers = [];
+            for (let i = 1; i <= volunteerCount; i++) {
+                if (document.querySelector(`[name="volunteerGrade_${i}"]`)) {
+                    volunteers.push({
+                        grade: document.querySelector(`[name="volunteerGrade_${i}"]`).value,
+                        subject: document.querySelector(`[name="volunteerSubject_${i}"]`).value
+                    });
+                }
+            }
+            data.volunteers = volunteers;
+
+            fetch(this.action, {
+                method: 'POST',
+                body: JSON.stringify(data),
+                headers: {
+                    'Content-Type': 'application/json'
+                }
+            })
+            .then(response => response.json())
+            .then(result => {
+                alert('फॉर्म सफलतापूर्वक जमा किया गया!');
+                document.getElementById('volunteerForm').reset();
+                document.getElementById('subjectsSections').innerHTML = '';
+                document.getElementById('volunteersContainer').innerHTML = '';
+                volunteerCount = 0;
+            })
+            .catch(error => {
+                alert('त्रुटि हुई, कृपया दोबारा प्रयास करें।');
+                console.error('Error:', error);
+            });
+        });
+    </script>
+</body>
+</html>
