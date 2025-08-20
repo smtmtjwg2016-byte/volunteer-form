@@ -105,7 +105,7 @@
         <form id="volunteerForm" action="https://script.google.com/macros/s/AKfycbwdfSMuMBXD8WKKEAlDUoqzLsDgKNUgYL_84CJPhTuPVwOvkhyycROk8jNiWxYLvppf/exec" method="POST">
             <!-- जिला/तहसील -->
             <label for="district">जिला/तहसील:</label>
-            <select id="district" name="district" required>
+            <select id="district" name="district" required onchange="updateSchools()">
                 <option value="">-- चुनें --</option>
                 <option value="LADNUN">लाडनूं</option>
                 <option value="SUJANGARH">सुजानगढ़</option>
@@ -130,10 +130,7 @@
             <!-- विद्यालय का नाम -->
             <label for="school">विद्यालय का नाम:</label>
             <select id="school" name="school" required>
-                <option value="">-- चुनें --</option>
-                <option value="विद्यालय A">विद्यालय A</option>
-                <option value="विद्यालय B">विद्यालय B</option>
-                <option value="विद्यालय C">विद्यालय C</option>
+                <option value="">-- पहले जिला/तहसील चुनें --</option>
             </select>
 
             <!-- कुल कार्यरत स्वयंसेवक -->
@@ -187,26 +184,63 @@
     </div>
 
     <script>
+        // डमी डेटा (आपकी Google Sheet से अपडेट करें)
+        const districtSchools = {
+            "LADNUN": ["विद्यालय लाडनूं 1", "विद्यालय लाडनूं 2", "विद्यालय लाडनूं 3"],
+            "SUJANGARH": ["विद्यालय सुजानगढ़ 1", "विद्यालय सुजानगढ़ 2"],
+            "BIDASAR": ["विद्यालय बीदासर 1"],
+            "CHURU": ["विद्यालय चूरू 1", "विद्यालय चूरू 2"],
+            "AJMER": ["विद्यालय अजमेर 1", "विद्यालय अजमेर 2"],
+            "TONK": ["विद्यालय टोंक 1"],
+            "NAGAUR": ["विद्यालय नागौर 1", "विद्यालय नागौर 2"],
+            "DIDWANA-KUCHAMAN": ["विद्यालय डीडवाना 1"],
+            "BEAWAR": ["विद्यालय ब्यावर 1"],
+            "BHILWARA": ["विद्यालय भीलवाड़ा 1", "विद्यालय भीलवाड़ा 2"],
+            "KEKRI": ["विद्यालय केकड़ी 1"],
+            "SHAHPURA": ["विद्यालय शाहपुरा 1"],
+            "BIKANER": ["विद्यालय बीकानेर 1", "विद्यालय बीकानेर 2"],
+            "HANUMANGARH": ["विद्यालय हनुमानगढ़ 1"],
+            "GANGANAGAR": ["विद्यालय गंगानगर 1"],
+            "JODHPUR": ["विद्यालय जोधपुर 1", "विद्यालय जोधपुर 2"],
+            "PALI": ["विद्यालय पाली 1"],
+            "JHUNJHUNU": ["विद्यालय झुंझुनूं 1", "विद्यालय झुंझुनूं 2"]
+        };
+
+        // जिला/तहसील बदलने पर स्कूल लिस्ट अपडेट करें
+        function updateSchools() {
+            const district = document.getElementById('district').value;
+            const schoolSelect = document.getElementById('school');
+            schoolSelect.innerHTML = '<option value="">-- विद्यालय चुनें --</option>';
+
+            if (district && districtSchools[district]) {
+                districtSchools[district].forEach(school => {
+                    const option = document.createElement('option');
+                    option.value = school;
+                    option.text = school;
+                    schoolSelect.appendChild(option);
+                });
+                schoolSelect.disabled = false;
+            } else {
+                schoolSelect.disabled = true;
+            }
+        }
+
         function calculateVacant() {
-            // ग्रेड प्रथम
             const approvedI = parseInt(document.getElementById('approvedI').value) || 0;
             const workingI = parseInt(document.getElementById('workingI').value) || 0;
             let vacantI = approvedI - workingI;
             document.getElementById('vacantI').value = vacantI > 0 ? vacantI : 0;
 
-            // ग्रेड द्वितीय
             const approvedII = parseInt(document.getElementById('approvedII').value) || 0;
             const workingII = parseInt(document.getElementById('workingII').value) || 0;
             let vacantII = approvedII - workingII;
             document.getElementById('vacantII').value = vacantII > 0 ? vacantII : 0;
 
-            // ग्रेड तृतीय
             const approvedIII = parseInt(document.getElementById('approvedIII').value) || 0;
             const workingIII = parseInt(document.getElementById('workingIII').value) || 0;
             let vacantIII = approvedIII - workingIII;
             document.getElementById('vacantIII').value = vacantIII > 0 ? vacantIII : 0;
 
-            // विषय सेक्शन अपडेट करें
             updateSubjectsSections();
         }
 
@@ -301,6 +335,8 @@
                 document.getElementById('subjectsSections').innerHTML = '';
                 document.getElementById('volunteersContainer').innerHTML = '';
                 volunteerCount = 0;
+                document.getElementById('school').innerHTML = '<option value="">-- पहले जिला/तहसील चुनें --</option>';
+                document.getElementById('school').disabled = true;
             })
             .catch(error => {
                 alert('त्रुटि हुई, कृपया दोबारा प्रयास करें।');
